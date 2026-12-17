@@ -1,9 +1,6 @@
 import { Icons } from "@/components/icons";
-import { House, Library } from "lucide-react";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
+import { Code, House, Library, Network } from "lucide-react";
+import { Java } from "@/components/ui/svgs/java";
 import { Python } from "@/components/ui/svgs/python";
 import { Nginx } from "@/components/ui/svgs/nginx";
 import { WordPress } from "@/components/ui/svgs/wordpress";
@@ -75,17 +72,16 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
     { src: "/photos/photo9.jpg", alt: "Photo 9" },
   ],
   skills: [
+    { name: "Networking", icon: Network },
     { name: "Docker", icon: Docker },
     { name: "Cloudflare", icon: Cloudflare },
     { name: "VPN", icon: VPN },
     { name: "Linux", icon: Linux },
     { name: "Tailscale", icon: Tailscale },
     { name: "Nginx", icon: Nginx },
-    { name: "React", icon: ReactLight },
     { name: "WordPress", icon: WordPress },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Node.js", icon: Nodejs },
+    { name: "C", icon: Code },
+    { name: "Java", icon: Java },
     { name: "Python", icon: Python },
     { name: "Postgres", icon: Postgresql },
 
