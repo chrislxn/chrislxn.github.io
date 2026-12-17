@@ -38,7 +38,7 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
     education: { order: 3, enabled: true, heading: "Education" },
     skills: { order: 4, enabled: true, heading: "Skills" },
     projects: {
-      order: 5, enabled: false,
+      order: 5, enabled: true,
       label: "My Projects",
       heading: "Check out my latest work",
       text: "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
@@ -228,6 +228,27 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
     },
   ],
   projects: [
+    {
+      title: "CSSU Kiosk",
+      href: "https://board.cssu.ca",
+      dates: "",
+      active: true,
+      published: true,
+      description:
+        "An offline-first digital signage system for the University of Toronto Computer Science Student Union. It displays events and announcements on an Orange Pi and pulls updates from GitHub Releases.",
+      descriptionZh:
+        "为多伦多大学计算机科学学生会打造的离线优先数字公告屏。系统在 Orange Pi 上运行，展示活动和公告，并通过 GitHub Releases 自动更新。",
+      technologies: ["Orange Pi", "Armbian", "Nginx", "Chromium", "systemd"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/cssu/cssu-kiosk",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
     {
       title: "Stackwise",
       href: "https://stackwise.dev",
@@ -462,3 +483,5 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
     },
   ],
 } as const;
+
+export const publishedProjects = DATA.projects.filter(project => "published" in project);
