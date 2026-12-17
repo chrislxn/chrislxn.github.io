@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { Code, House, Library, Network } from "lucide-react";
+import { Code, Cpu, House, Library, Network, Workflow } from "lucide-react";
 import { Java } from "@/components/ui/svgs/java";
 import { Python } from "@/components/ui/svgs/python";
 import { Nginx } from "@/components/ui/svgs/nginx";
@@ -77,6 +77,8 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
     { name: "Cloudflare", icon: Cloudflare },
     { name: "VPN", icon: VPN },
     { name: "Linux", icon: Linux },
+    { name: "Embedded Linux", icon: Cpu },
+    { name: "CI/CD", icon: Workflow },
     { name: "Tailscale", icon: Tailscale },
     { name: "Nginx", icon: Nginx },
     { name: "WordPress", icon: WordPress },
@@ -235,10 +237,10 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
       active: true,
       published: true,
       description:
-        "An offline-first digital signage system for the University of Toronto Computer Science Student Union. It displays events and announcements on an Orange Pi and pulls updates from GitHub Releases.",
+        "An unattended embedded digital signage system built on Armbian and running on an Orange Pi single-board computer. Deployed in production for the University of Toronto Computer Science Student Union, it displays events and announcements and updates automatically through a GitHub-based CI/CD pipeline.",
       descriptionZh:
-        "为多伦多大学计算机科学学生会打造的离线优先数字公告屏。系统在 Orange Pi 上运行，展示活动和公告，并通过 GitHub Releases 自动更新。",
-      technologies: ["Orange Pi", "Armbian", "Nginx", "Chromium", "systemd"],
+        "基于 Armbian、运行于 Orange Pi 单板计算机的无人值守嵌入式数字公告系统。该系统已在多伦多大学计算机科学学生会实际部署，用于展示活动和公告，并通过基于 GitHub 的 CI/CD 流程自动更新。",
+      technologies: ["Orange Pi", "Armbian", "Nginx", "Chromium", "systemd", "GitHub Actions"],
       links: [],
       image: "",
       video: "",

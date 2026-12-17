@@ -1,6 +1,6 @@
 ---
 import { getProfile, personSchema, absoluteURL, homePath, type Locale } from "@/data/profile";
-import { DATA, publishedProjects } from "@/data/resume";
+import { DATA } from "@/data/resume";
 interface Props { locale?: Locale; }
 const { locale = "en" } = Astro.props;
 const p = getProfile(locale);
@@ -45,15 +45,15 @@ const sections = Object.entries(DATA.sections).filter(([, s]) => s.enabled).sort
       <div class="flex flex-wrap gap-2">{DATA.skills.map(skill => <span class="border bg-background border-border rounded-xl h-8 px-4 inline-flex items-center gap-2 text-sm"><skill.icon className="size-4" />{skill.name}</span>)}</div>
     </section>}
     {key === "projects" && <section id="projects" class="flex flex-col gap-4">
-      <h2 class="text-xl font-bold">{locale === "zh" ? "项目" : "Projects"}</h2>
-      {publishedProjects.map(project => <article class="flex flex-col gap-3 rounded-xl border border-border p-5">
+      <h2 class="text-xl font-bold">{p.labels.projects}</h2>
+      {p.projects.map(project => <article class="flex flex-col gap-3 rounded-xl border border-border p-5">
         <h3 class="font-semibold">{project.title}</h3>
-        <p class="text-muted-foreground">{locale === "zh" ? project.descriptionZh : project.description}</p>
+        <p class="text-muted-foreground">{project.description}</p>
         <ul class="flex flex-wrap gap-2" role="list">
           {project.technologies.map(technology => <li class="rounded-md border border-border px-2 py-1 text-xs">{technology}</li>)}
         </ul>
         <div class="flex flex-wrap gap-4 text-sm">
-          <a href={project.href} class="underline underline-offset-4">{locale === "zh" ? "GitHub 源码" : "GitHub source"}</a>
+          <a href={project.url} class="underline underline-offset-4">{locale === "zh" ? "GitHub 源码" : "GitHub source"}</a>
         </div>
       </article>)}
     </section>}

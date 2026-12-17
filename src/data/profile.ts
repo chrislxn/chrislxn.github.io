@@ -1,5 +1,5 @@
 import { CONFIG } from "./config";
-import { DATA } from "./resume";
+import { DATA, publishedProjects } from "./resume";
 
 export type Locale = "en" | "zh";
 export const siteURL = CONFIG.site.url;
@@ -32,6 +32,12 @@ export function getProfile(locale: Locale = "en") {
     location: zh ? "加拿大安大略省多伦多" : DATA.location,
     avatar: DATA.avatarUrl,
     skills: DATA.skills.map(skill => skill.name),
+    projects: (DATA.sections.projects.enabled ? publishedProjects : []).map(project => ({
+      title: project.title,
+      url: project.href,
+      description: zh ? project.descriptionZh : project.description,
+      technologies: project.technologies,
+    })),
     education: DATA.education.map((entry) => ({
       ...entry,
       school: zh ? ({ "Department of Computer Science, University of Toronto, St. George campus": "多伦多大学计算机科学系（St. George 校区）", "Department of Statistical Science, University of Toronto, St. George campus": "多伦多大学统计科学系（St. George 校区）", "GCE Advanced Level": "GCE A-Level" }[entry.school] || entry.school) : entry.school,
@@ -44,10 +50,10 @@ export function getProfile(locale: Locale = "en") {
       LinkedIn: DATA.contact.social.LinkedIn.url,
     },
     labels: zh ? {
-      about: "关于我", education: "教育经历", skills: "技能", contact: "联系我",
+      about: "关于我", education: "教育经历", skills: "技能", projects: "项目", contact: "联系我",
       contactText: "欢迎交流，可以通过邮件联系我：", blog: "文章", profile: "个人资料", location: "所在地",
     } : {
-      about: "About", education: "Education", skills: "Skills", contact: "Get in Touch",
+      about: "About", education: "Education", skills: "Skills", projects: "Projects", contact: "Get in Touch",
       contactText: "Want to chat? Email me at ", blog: "Blog", profile: "Profile", location: "Location",
     },
   };
@@ -67,5 +73,9 @@ export function personSchema(locale: Locale = "en") {
 
 export function profileMarkdown(locale: Locale) {
   const p = getProfile(locale);
-  return `# ${p.name} · ${p.chineseName}\n\n${p.description}\n\n${locale === "zh" ? "姓名写法" : "Name variants"}: ${p.alternateNames.join(" · ")}\n\n${p.labels.location}: ${p.location}\n\n## ${p.labels.about}\n\n${p.summary}\n\n## ${p.labels.education}\n\n${p.education.map(e => `- ${e.school}: ${e.degree} (${e.start}–${e.end})`).join("\n")}\n\n## ${p.labels.skills}\n\n${p.skills.join(", ")}\n\n## ${p.labels.contact}\n\n- Email: ${p.email}\n${Object.entries(p.links).map(([name, url]) => `- [${name}](${url})`).join("\n")}\n\n[English](${absoluteURL("/")}) · [简体中文](${absoluteURL("/zh/")})\n`;
+  const projects = p.projects.map(project =>
+    `- [${project.title}](${project.url}) — ${project.description}\n  ${locale === "zh" ? "技术" : "Technologies"}: ${project.technologies.join(", ")}`
+  );
+  const projectSection = projects.length ? `## ${p.labels.projects}\n\n${projects.join("\n")}\n\n` : "";
+  return `# ${p.name} · ${p.chineseName}\n\n${p.description}\n\n${locale === "zh" ? "姓名写法" : "Name variants"}: ${p.alternateNames.join(" · ")}\n\n${p.labels.location}: ${p.location}\n\n## ${p.labels.about}\n\n${p.summary}\n\n## ${p.labels.education}\n\n${p.education.map(e => `- ${e.school}: ${e.degree} (${e.start}–${e.end})`).join("\n")}\n\n## ${p.labels.skills}\n\n${p.skills.join(", ")}\n\n${projectSection}## ${p.labels.contact}\n\n- Email: ${p.email}\n${Object.entries(p.links).map(([name, url]) => `- [${name}](${url})`).join("\n")}\n\n[English](${absoluteURL("/")}) · [简体中文](${absoluteURL("/zh/")})\n`;
 }
