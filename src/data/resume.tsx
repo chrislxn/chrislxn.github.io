@@ -230,7 +230,7 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
   projects: [
     {
       title: "CSSU Kiosk",
-      href: "https://board.cssu.ca",
+      href: "https://github.com/cssu/cssu-kiosk",
       dates: "",
       active: true,
       published: true,
@@ -239,13 +239,7 @@ Outside of academics, I am an enthusiastic technology hobbyist who enjoys buildi
       descriptionZh:
         "为多伦多大学计算机科学学生会打造的离线优先数字公告屏。系统在 Orange Pi 上运行，展示活动和公告，并通过 GitHub Releases 自动更新。",
       technologies: ["Orange Pi", "Armbian", "Nginx", "Chromium", "systemd"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/cssu/cssu-kiosk",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
+      links: [],
       image: "",
       video: "",
     },

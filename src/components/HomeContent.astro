@@ -53,8 +53,7 @@ const sections = Object.entries(DATA.sections).filter(([, s]) => s.enabled).sort
           {project.technologies.map(technology => <li class="rounded-md border border-border px-2 py-1 text-xs">{technology}</li>)}
         </ul>
         <div class="flex flex-wrap gap-4 text-sm">
-          <a href={project.href} class="underline underline-offset-4">{locale === "zh" ? "在线预览" : "Live preview"}</a>
-          {project.links.map(link => <a href={link.href} class="underline underline-offset-4">{locale === "zh" ? "GitHub 源码" : "GitHub source"}</a>)}
+          <a href={project.href} class="underline underline-offset-4">{locale === "zh" ? "GitHub 源码" : "GitHub source"}</a>
         </div>
       </article>)}
     </section>}
